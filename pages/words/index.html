@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Words Garden</title>
+  <style>
+    :root {
+      --paper: #fffaf0;
+      --ink: #24302b;
+      --muted: #68726c;
+      --green: #6b9b78;
+      --green-dark: #41624d;
+      --yellow: #f3cb68;
+      --pink: #e9a9a0;
+      --blue: #8bb8c8;
+      --line: #d4d8c8;
+      --shadow: 0 8px 0 rgba(65, 98, 77, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 10% 16%, rgba(243, 203, 104, .16) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 85% 72%, rgba(107, 155, 120, .12) 0 2px, transparent 2.5px),
+        linear-gradient(rgba(77, 98, 84, .035) 1px, transparent 1px);
+      background-size: 56px 56px, 72px 72px, 100% 7px;
+      font-family: "Avenir Next Rounded", "Trebuchet MS", "PingFang SC", sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    button:focus-visible, input:focus-visible + .toggle-track {
+      outline: 3px solid rgba(139, 184, 200, .65);
+      outline-offset: 3px;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 7px;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive;
+      font-size: clamp(38px, 6vw, 62px);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: .96;
+      transform: rotate(-1deg);
+    }
+
+    .subtitle {
+      max-width: 520px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .count-badge {
+      min-width: 92px;
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 4px 7px 5px 3px;
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 800;
+      text-align: center;
+      transform: rotate(2deg);
+    }
+
+    .controls {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+      padding: 18px 20px;
+      border: 2px solid var(--line);
+      border-radius: 7px 4px 8px 5px;
+      background: rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow);
+    }
+
+    .filters {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      min-width: 48px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .segmented {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .choice {
+      min-height: 34px;
+      padding: 6px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 4px 7px 4px 6px;
+      color: var(--ink);
+      background: #fffdf7;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    }
+
+    .choice:hover { transform: translateY(-2px) rotate(-1deg); }
+
+    .choice[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-1deg);
+    }
+
+    .type-choice[aria-pressed="true"] { background: var(--pink); }
+
+    .switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      align-self: center;
+      flex-shrink: 0;
+    }
+
+    .switch-label {
+      max-width: 130px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .toggle { position: relative; display: inline-flex; }
+    .toggle input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .toggle-track {
+      position: relative;
+      width: 54px;
+      height: 31px;
+      border: 2px solid var(--ink);
+      border-radius: 40% 50% 43% 52%;
+      background: #e6e8dc;
+      cursor: pointer;
+      transition: background 160ms ease;
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 19px;
+      height: 19px;
+      border: 2px solid var(--ink);
+      border-radius: 45% 55% 48% 52%;
+      background: #fffdf7;
+      transition: transform 160ms ease;
+    }
+
+    .toggle input:checked + .toggle-track { background: var(--green); }
+    .toggle input:checked + .toggle-track::after { transform: translateX(23px) rotate(8deg); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 160px);
+      justify-content: center;
+      gap: 22px 19px;
+      min-height: 120px;
+    }
+
+    .word-card {
+      width: 160px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 5px 8px 4px 7px;
+      background: #fffdf7;
+      box-shadow: 5px 6px 0 rgba(36, 48, 43, .13);
+      animation: card-in 360ms both;
+      cursor: pointer;
+      transform: rotate(var(--tilt));
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .word-card:hover {
+      z-index: 1;
+      box-shadow: 7px 9px 0 rgba(36, 48, 43, .16);
+      transform: translateY(-6px) rotate(0);
+    }
+
+    .word-dialog {
+      width: min(440px, calc(100% - 32px));
+      padding: 0;
+      overflow: visible;
+      border: 3px solid var(--ink);
+      border-radius: 9px 5px 11px 6px;
+      background: #fffdf7;
+      box-shadow: 12px 14px 0 rgba(36, 48, 43, .24);
+      transform: rotate(-.5deg);
+    }
+
+    .word-dialog[open] { animation: dialog-in 180ms ease-out both; }
+
+    .word-dialog::backdrop {
+      background: rgba(36, 48, 43, .48);
+      backdrop-filter: blur(3px);
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .dialog-image {
+      display: block;
+      width: 100%;
+      height: min(300px, 42vh);
+      object-fit: contain;
+      border-bottom: 3px dashed rgba(36, 48, 43, .35);
+      background: #fff;
+    }
+
+    .dialog-copy { padding: 24px 28px 28px; text-align: center; }
+
+    .dialog-target {
+      margin: 0;
+      font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive;
+      font-size: clamp(34px, 9vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .dialog-source {
+      margin: 12px 0 0;
+      color: var(--green-dark);
+      font-size: clamp(21px, 5vw, 28px);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .word-image {
+      display: block;
+      width: 146px;
+      height: 120px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .word-copy {
+      padding: 10px 8px 12px;
+      border-top: 2px dashed rgba(36, 48, 43, .35);
+      background: #fffdf7;
+      text-align: center;
+    }
+
+    .word-main {
+      min-height: 24px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .word-note {
+      min-height: 18px;
+      margin: 5px 0 0;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .word-note[hidden] { display: none; }
+
+    .state {
+      grid-column: 1 / -1;
+      padding: 40px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(10px) rotate(var(--tilt)); }
+      to { opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
+    }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(18px) scale(.92) rotate(-2deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(-.5deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 24px, 1120px); padding-top: 28px; }
+      .masthead { align-items: flex-start; }
+      .subtitle { font-size: 14px; }
+      .count-badge { min-width: 78px; padding: 8px 9px; }
+      .controls { flex-direction: column; padding: 16px; }
+      .switch-wrap { width: 100%; justify-content: space-between; }
+      .switch-label { max-width: none; text-align: left; }
+      .filter-row { align-items: flex-start; }
+      .filter-label { width: 100%; }
+      .cards { gap: 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div>
+        <h1>Words Garden</h1>
+        </div>
+      <div class="count-badge" id="wordCount" aria-live="polite">0 words</div>
+    </header>
+
+    <section class="controls" aria-label="单词学习设置">
+      <div class="filters">
+        <div class="filter-row">
+          <span class="filter-label">学习</span>
+          <div class="segmented" id="typeFilters" role="group" aria-label="选择学习方向"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">词性</span>
+          <div class="segmented" id="posFilters" role="group" aria-label="按词性筛选"></div>
+        </div>
+      </div>
+      <label class="switch-wrap">
+        <span class="switch-label" id="hiddenLabel">隐藏提示</span>
+        <span class="toggle">
+          <input type="checkbox" id="hideSource">
+          <span class="toggle-track" aria-hidden="true"></span>
+        </span>
+      </label>
+    </section>
+
+    <section class="cards" id="wordCards" aria-live="polite" aria-label="单词卡片">
+      <div class="state">正在打开单词花园...</div>
+    </section>
+  </main>
+
+  <dialog class="word-dialog" id="wordDialog" aria-labelledby="dialogTarget">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="关闭单词卡片">×</button>
+    <img class="dialog-image" id="dialogImage" alt="">
+    <div class="dialog-copy">
+      <p class="dialog-target" id="dialogTarget"></p>
+      <p class="dialog-source" id="dialogSource"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const state = {
+        data: null,
+        selectedPos: null,
+        selectedTypeIndex: 0,
+        hideSource: false
+      };
+
+      const posFilters = document.querySelector('#posFilters');
+      const typeFilters = document.querySelector('#typeFilters');
+      const wordCards = document.querySelector('#wordCards');
+      const wordCount = document.querySelector('#wordCount');
+      const hideSource = document.querySelector('#hideSource');
+      const hiddenLabel = document.querySelector('#hiddenLabel');
+      const wordDialog = document.querySelector('#wordDialog');
+      const dialogClose = document.querySelector('#dialogClose');
+      const dialogImage = document.querySelector('#dialogImage');
+      const dialogTarget = document.querySelector('#dialogTarget');
+      const dialogSource = document.querySelector('#dialogSource');
+
+      const button = (label, pressed, className, onClick) => {
+        const element = document.createElement('button');
+        element.type = 'button';
+        element.className = `choice ${className}`;
+        element.textContent = label;
+        element.setAttribute('aria-pressed', String(pressed));
+        element.addEventListener('click', onClick);
+        return element;
+      };
+
+      const renderFilters = () => {
+        const currentType = state.data.types[state.selectedTypeIndex];
+
+        posFilters.replaceChildren(
+          button(currentType.to === 'zh' ? 'All' : '全部', state.selectedPos === null, 'pos-choice', () => {
+            state.selectedPos = null;
+            render();
+          }),
+          ...state.data.pos.map(item => button(
+            item[currentType.from] ?? item.zh,
+            state.selectedPos === item.pos,
+            'pos-choice',
+            () => {
+              state.selectedPos = item.pos;
+              render();
+            }
+          ))
+        );
+
+        typeFilters.replaceChildren(...state.data.types.map((item, index) => button(
+          item.title,
+          state.selectedTypeIndex === index,
+          'type-choice',
+          () => {
+            state.selectedTypeIndex = index;
+            render();
+          }
+        )));
+
+        hiddenLabel.textContent = currentType.hiddenTitle;
+      };
+
+      const showWordDialog = (item, type) => {
+        dialogImage.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
+        dialogImage.alt = item.en;
+        dialogTarget.textContent = item[type.to] ?? '';
+        dialogSource.textContent = item[type.from] ?? '';
+        wordDialog.showModal();
+      };
+
+      const makeCard = (item, index, type) => {
+        const article = document.createElement('article');
+        article.className = 'word-card';
+        article.tabIndex = 0;
+        article.setAttribute('role', 'button');
+        article.setAttribute('aria-label', `打开 ${item[type.to] ?? item.en} 的单词卡片`);
+        article.style.setProperty('--tilt', `${index % 2 === 0 ? -0.8 : 0.8}deg`);
+        article.style.animationDelay = `${Math.min(index * 22, 330)}ms`;
+        article.addEventListener('click', () => showWordDialog(item, type));
+        article.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            showWordDialog(item, type);
+          }
+        });
+
+        const image = document.createElement('img');
+        image.className = 'word-image';
+        image.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
+        image.alt = item.en;
+        image.loading = 'lazy';
+        image.addEventListener('error', () => {
+          image.removeAttribute('src');
+        }, { once: true });
+
+        const copy = document.createElement('div');
+        copy.className = 'word-copy';
+
+        const target = document.createElement('p');
+        target.className = 'word-main';
+        target.textContent = item[type.to] ?? '';
+
+        const source = document.createElement('p');
+        source.className = 'word-note';
+        source.textContent = item[type.from] ?? '';
+        source.hidden = state.hideSource;
+
+        copy.append(target, source);
+        article.append(image, copy);
+        return article;
+      };
+
+      const renderCards = () => {
+        const type = state.data.types[state.selectedTypeIndex];
+        const words = state.data.words.filter(item => !state.selectedPos || item.pos === state.selectedPos);
+        wordCount.textContent = `${words.length} words`;
+
+        if (words.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'state';
+          empty.textContent = '这个词性还没有单词。';
+          wordCards.replaceChildren(empty);
+          return;
+        }
+
+        wordCards.replaceChildren(...words.map((item, index) => makeCard(item, index, type)));
+      };
+
+      const render = () => {
+        renderFilters();
+        renderCards();
+      };
+
+      hideSource.addEventListener('change', () => {
+        state.hideSource = hideSource.checked;
+        document.querySelectorAll('.word-note').forEach(note => {
+          note.hidden = state.hideSource;
+        });
+      });
+
+      dialogClose.addEventListener('click', () => wordDialog.close());
+      wordDialog.addEventListener('click', event => {
+        if (event.target === wordDialog) wordDialog.close();
+      });
+
+      fetch('./words.json')
+        .then(response => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then(data => {
+          state.data = data;
+          render();
+        })
+        .catch(() => {
+          const error = document.createElement('div');
+          error.className = 'state';
+          error.textContent = '单词加载失败，请通过静态服务器打开此页面。';
+          wordCards.replaceChildren(error);
+        });
+    })();
+  </script>
+</body>
+</html>

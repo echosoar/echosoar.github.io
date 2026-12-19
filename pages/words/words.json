@@ -1,0 +1,170 @@
+{
+    "types": [
+        {
+            "title": "学习英语",
+            "hiddenTitle": "隐藏中文",
+            "from": "zh",
+            "to": "en"
+        },
+        {
+            "title": "Learning Chinese",
+            "hiddenTitle": "Hidden English",
+            "from": "en",
+            "to": "zh"
+        }
+    ],
+    "pos": [
+        {
+            "en": "Noun",
+            "zh": "名词",
+            "pos": "n"
+        },
+        {
+            "en": "Verb",
+            "zh": "动词",
+            "pos": "v"
+        },
+        {
+            "en": "Conjunction",
+            "zh": "连词",
+            "pos": "conj"
+        },
+        {
+            "en": "Pronoun",
+            "zh": "代词",
+            "pos": "pron"
+        }
+    ],
+    "words": [
+        {
+            "en": "account",
+            "zh": "账户",
+            "pos": "n"
+        },
+        {
+            "en": "ai",
+            "zh": "人工智能",
+            "pos": "n"
+        },
+        {
+            "en": "angle",
+            "zh": "角度",
+            "pos": "n"
+        },
+        {
+            "en": "ant",
+            "zh": "蚂蚁",
+            "pos": "n"
+        },
+        {
+            "en": "apple",
+            "zh": "苹果",
+            "pos": "n"
+        },
+        {
+            "en": "arch",
+            "zh": "拱门",
+            "pos": "n"
+        },
+        {
+            "en": "arm",
+            "zh": "手臂",
+            "pos": "n"
+        },
+        {
+            "en": "army",
+            "zh": "军队",
+            "pos": "n"
+        },
+        {
+            "en": "baby",
+            "zh": "婴儿",
+            "pos": "n"
+        },
+        {
+            "en": "bag",
+            "zh": "包",
+            "pos": "n"
+        },
+        {
+            "en": "ball",
+            "zh": "球",
+            "pos": "n"
+        },
+        {
+            "en": "band",
+            "zh": "乐队",
+            "pos": "n"
+        },
+        {
+            "en": "basin",
+            "zh": "盆",
+            "pos": "n"
+        },
+        {
+            "en": "basket",
+            "zh": "篮子",
+            "pos": "n"
+        },
+        {
+            "en": "bed",
+            "zh": "床",
+            "pos": "n"
+        },
+        {
+            "en": "bus",
+            "zh": "公交车",
+            "pos": "n"
+        },
+        {
+            "en": "but",
+            "zh": "但是",
+            "pos": "conj"
+        },
+        {
+            "en": "chance",
+            "zh": "机会",
+            "pos": "n"
+        },
+        {
+            "en": "computer",
+            "zh": "电脑",
+            "pos": "n"
+        },
+        {
+            "en": "eat",
+            "zh": "吃",
+            "pos": "v"
+        },
+        {
+            "en": "if",
+            "zh": "如果",
+            "pos": "conj"
+        },
+        {
+            "en": "if",
+            "zh": "如果",
+            "pos": "conj"
+        },
+        {
+            "en": "or",
+            "zh": "或者",
+            "pos": "conj"
+        },
+        {
+            "en": "shirt",
+            "zh": "衬衫",
+            "pos": "n"
+        },
+        {
+            "en": "touch",
+            "zh": "触摸",
+            "pos": "v"
+        },
+        {
+            "en": "who",
+            "zh": "谁",
+            "pos": "pron"
+        }
+    ]
+}
