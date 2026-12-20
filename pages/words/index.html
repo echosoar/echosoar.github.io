@@ -382,9 +382,13 @@
           <span class="filter-label">学习</span>
           <div class="segmented" id="typeFilters" role="group" aria-label="选择学习方向"></div>
         </div>
-        <div class="filter-row">
+        <div class="filter-row"  style="display: none;">
           <span class="filter-label">词性</span>
           <div class="segmented" id="posFilters" role="group" aria-label="按词性筛选"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">类型</span>
+          <div class="segmented" id="tagFilters" role="group" aria-label="按类型筛选"></div>
         </div>
       </div>
       <label class="switch-wrap">
@@ -415,11 +419,13 @@
       const state = {
         data: null,
         selectedPos: null,
+        selectedTags: new Set(),
         selectedTypeIndex: 0,
         hideSource: false
       };
 
       const posFilters = document.querySelector('#posFilters');
+      const tagFilters = document.querySelector('#tagFilters');
       const typeFilters = document.querySelector('#typeFilters');
       const wordCards = document.querySelector('#wordCards');
       const wordCount = document.querySelector('#wordCount');
@@ -430,6 +436,18 @@
       const dialogImage = document.querySelector('#dialogImage');
       const dialogTarget = document.querySelector('#dialogTarget');
       const dialogSource = document.querySelector('#dialogSource');
+
+      const imageObserver = 'IntersectionObserver' in window
+        ? new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              const image = entry.target;
+              image.src = image.dataset.src;
+              image.removeAttribute('data-src');
+              imageObserver.unobserve(image);
+            });
+          })
+        : null;
 
       const button = (label, pressed, className, onClick) => {
         const element = document.createElement('button');
@@ -470,6 +488,26 @@
           }
         )));
 
+        tagFilters.replaceChildren(
+          button(currentType.to === 'zh' ? 'All' : '全部', state.selectedTags.size === 0, 'tag-choice', () => {
+            state.selectedTags.clear();
+            render();
+          }),
+          ...state.data.tags.map(item => button(
+            item[currentType.from] ?? item.zh,
+            state.selectedTags.has(item.tag),
+            'tag-choice',
+            () => {
+              if (state.selectedTags.has(item.tag)) {
+                state.selectedTags.delete(item.tag);
+              } else {
+                state.selectedTags.add(item.tag);
+              }
+              render();
+            }
+          ))
+        );
+
         hiddenLabel.textContent = currentType.hiddenTitle;
       };
 
@@ -499,9 +537,9 @@
 
         const image = document.createElement('img');
         image.className = 'word-image';
-        image.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
+        image.dataset.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
         image.alt = item.en;
-        image.loading = 'lazy';
+        image.decoding = 'async';
         image.addEventListener('error', () => {
           image.removeAttribute('src');
         }, { once: true });
@@ -524,19 +562,32 @@
       };
 
       const renderCards = () => {
+        imageObserver?.disconnect();
         const type = state.data.types[state.selectedTypeIndex];
-        const words = state.data.words.filter(item => !state.selectedPos || item.pos === state.selectedPos);
+        const words = state.data.words.filter(item => {
+          const matchesPos = !state.selectedPos || item.pos === state.selectedPos;
+          const matchesTag = state.selectedTags.size === 0 || item.tags?.some(tag => state.selectedTags.has(tag));
+          return matchesPos && matchesTag;
+        });
         wordCount.textContent = `${words.length} words`;
 
         if (words.length === 0) {
           const empty = document.createElement('div');
           empty.className = 'state';
-          empty.textContent = '这个词性还没有单词。';
+          empty.textContent = '当前筛选条件下还没有单词。';
           wordCards.replaceChildren(empty);
           return;
         }
 
         wordCards.replaceChildren(...words.map((item, index) => makeCard(item, index, type)));
+        wordCards.querySelectorAll('.word-image').forEach(image => {
+          if (imageObserver) {
+            imageObserver.observe(image);
+          } else {
+            image.src = image.dataset.src;
+            image.removeAttribute('data-src');
+          }
+        });
       };
 
       const render = () => {

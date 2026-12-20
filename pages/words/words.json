@@ -13,6 +13,38 @@
             "to": "zh"
         }
     ],
+    "tags": [
+        {
+            "tag": "base",
+            "en": "Base",
+            "zh": "基础"
+        },
+        {
+            "tag": "animal",
+            "en": "Animal",
+            "zh": "动物"
+        },
+        {
+            "tag": "plant",
+            "en": "Plant",
+            "zh": "植物"
+        },
+        {
+            "tag": "body",
+            "en": "Body",
+            "zh": "身体"
+        },
+        {
+            "tag": "human",
+            "en": "Human",
+            "zh": "人"
+        },
+        {
+            "tag": "vehicle",
+            "en": "Vehicle",
+            "zh": "交通"
+        }
+    ],
     "pos": [
         {
             "en": "Noun",
@@ -49,77 +81,151 @@
         {
             "en": "angle",
             "zh": "角度",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "ant",
             "zh": "蚂蚁",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base", "animal"]
         },
         {
             "en": "apple",
             "zh": "苹果",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base", "plant"]
         },
         {
             "en": "arch",
             "zh": "拱门",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "arm",
             "zh": "手臂",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base", "body"]
         },
         {
             "en": "army",
             "zh": "军队",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "baby",
             "zh": "婴儿",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base", "human"]
         },
         {
             "en": "bag",
             "zh": "包",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "ball",
             "zh": "球",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "band",
             "zh": "乐队",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "basin",
             "zh": "盆",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "basket",
             "zh": "篮子",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "bed",
             "zh": "床",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bird",
+            "zh": "鸟",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "bath",
+            "zh": "浴缸",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bell",
+            "zh": "铃",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bee",
+            "zh": "蜜蜂",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "berry",
+            "zh": "浆果/莓果",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "blade",
+            "zh": "刀片",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "boat",
+            "zh": "船",
+            "pos": "n",
+            "tags": ["base", "vehicle"]
+        },
+        {
+            "en": "bone",
+            "zh": "骨头",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "boy",
+            "zh": "男孩",
+            "pos": "n",
+            "tags": ["base", "human"]
         },
         {
             "en": "bus",
             "zh": "公交车",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["vehicle"]
         },
         {
             "en": "but",
             "zh": "但是",
             "pos": "conj"
+        },
+        {
+            "en": "car",
+            "zh": "汽车",
+            "pos": "n",
+            "tags": ["vehicle"]
         },
         {
             "en": "chance",
@@ -135,11 +241,6 @@
             "en": "eat",
             "zh": "吃",
             "pos": "v"
-        },
-        {
-            "en": "if",
-            "zh": "如果",
-            "pos": "conj"
         },
         {
             "en": "if",
