@@ -40,9 +40,14 @@
             "zh": "人"
         },
         {
-            "tag": "vehicle",
-            "en": "Vehicle",
+            "tag": "traffic",
+            "en": "Traffic",
             "zh": "交通"
+        },
+        {
+            "tag": "clothing",
+            "en": "Clothing",
+            "zh": "服饰"
         }
     ],
     "pos": [
@@ -124,7 +129,7 @@
             "en": "bag",
             "zh": "包",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "clothing"]
         },
         {
             "en": "ball",
@@ -196,7 +201,7 @@
             "en": "boat",
             "zh": "船",
             "pos": "n",
-            "tags": ["base", "vehicle"]
+            "tags": ["base", "traffic"]
         },
         {
             "en": "bone",
@@ -211,10 +216,101 @@
             "tags": ["base", "human"]
         },
         {
+            "en": "brain",
+            "zh": "大脑",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "bulb",
+            "zh": "灯泡",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bucket",
+            "zh": "水桶",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "brush",
+            "zh": "刷子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bridge",
+            "zh": "桥",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "branch",
+            "zh": "分支",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "brick",
+            "zh": "砖",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "brake",
+            "zh": "刹车",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "box",
+            "zh": "盒子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "bottle",
+            "zh": "瓶子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "boot",
+            "zh": "靴子",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "book",
+            "zh": "书",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "board",
+            "zh": "板",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "button",
+            "zh": "纽扣",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "button",
+            "zh": "按钮",
+            "pos": "n",
+            "index": "2",
+            "tags": ["base", "clothing"]
+        },
+        {
             "en": "bus",
             "zh": "公交车",
             "pos": "n",
-            "tags": ["vehicle"]
+            "tags": ["traffic"]
         },
         {
             "en": "but",
@@ -225,12 +321,60 @@
             "en": "car",
             "zh": "汽车",
             "pos": "n",
-            "tags": ["vehicle"]
+            "tags": ["traffic"]
+        },
+        {
+            "en": "camera",
+            "zh": "相机",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "cake",
+            "zh": "蛋糕",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "card",
+            "zh": "卡片",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "cart",
+            "zh": "手推车",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "carriage",
+            "zh": "马车",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "cat",
+            "zh": "猫",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "chain",
+            "zh": "链",
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "chance",
             "zh": "机会",
             "pos": "n"
+        },
+        {
+            "en": "cheese",
+            "zh": "奶酪",
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "computer",
@@ -255,7 +399,8 @@
         {
             "en": "shirt",
             "zh": "衬衫",
-            "pos": "n"
+            "pos": "n",
+            "tags": ["clothing"]
         },
         {
             "en": "touch",

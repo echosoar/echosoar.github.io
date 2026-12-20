@@ -449,6 +449,11 @@
           })
         : null;
 
+      const getWordImageUrl = item => {
+        const suffix = item.index === undefined ? '' : `_${item.index}`;
+        return `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}${suffix}.gif`;
+      };
+
       const button = (label, pressed, className, onClick) => {
         const element = document.createElement('button');
         element.type = 'button';
@@ -512,7 +517,7 @@
       };
 
       const showWordDialog = (item, type) => {
-        dialogImage.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
+        dialogImage.src = getWordImageUrl(item);
         dialogImage.alt = item.en;
         dialogTarget.textContent = item[type.to] ?? '';
         dialogSource.textContent = item[type.from] ?? '';
@@ -537,7 +542,7 @@
 
         const image = document.createElement('img');
         image.className = 'word-image';
-        image.dataset.src = `https://static.aiznb.com/words/_c/${encodeURIComponent(item.en)}.gif`;
+        image.dataset.src = getWordImageUrl(item);
         image.alt = item.en;
         image.decoding = 'async';
         image.addEventListener('error', () => {
