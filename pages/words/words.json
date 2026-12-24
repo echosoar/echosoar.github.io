@@ -456,6 +456,12 @@
             "tags": ["base"]
         },
         {
+            "en": "curtain",
+            "zh": "窗帘",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "computer",
             "zh": "电脑",
             "pos": "n"
