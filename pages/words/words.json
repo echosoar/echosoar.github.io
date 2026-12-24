@@ -377,6 +377,85 @@
             "tags": ["base"]
         },
         {
+            "en": "chest",
+            "zh": "箱子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "chin",
+            "zh": "下巴",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "church",
+            "zh": "教堂",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "circle",
+            "zh": "圆圈",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "clock",
+            "zh": "钟",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "cloud",
+            "zh": "云",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "coat",
+            "zh": "外套",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "collar",
+            "zh": "项圈",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "collar",
+            "zh": "衣领",
+            "pos": "n",
+            "index": 2,
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "comb",
+            "zh": "梳子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "cord",
+            "zh": "电线",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "cow",
+            "zh": "奶牛",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "cup",
+            "zh": "杯子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "computer",
             "zh": "电脑",
             "pos": "n"
