@@ -462,14 +462,110 @@
             "tags": ["base"]
         },
         {
+            "en": "cushion",
+            "zh": "垫子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "computer",
             "zh": "电脑",
             "pos": "n"
         },
         {
+            "en": "dog",
+            "zh": "狗",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "door",
+            "zh": "门",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "drain",
+            "zh": "排放",
+            "pos": "v",
+            "tags": ["base"]
+        },
+        {
+            "en": "drawer",
+            "zh": "抽屉",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "dress",
+            "zh": "连衣裙",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "drop",
+            "zh": "下降，滴",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "ear",
+            "zh": "耳朵",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "egg",
+            "zh": "鸡蛋",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "engine",
+            "zh": "引擎，发动机",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "eye",
+            "zh": "眼睛",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
             "en": "eat",
             "zh": "吃",
             "pos": "v"
+        },
+        {
+            "en": "face",
+            "zh": "脸",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "farm",
+            "zh": "农场",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "feather",
+            "zh": "羽毛",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "finger",
+            "zh": "手指",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "fish",
+            "zh": "鱼",
+            "pos": "n",
+            "tags": ["base", "animal"]
         },
         {
             "en": "if",
