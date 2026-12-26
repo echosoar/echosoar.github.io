@@ -622,6 +622,42 @@
             "tags": ["base", "human"]
         },
         {
+            "en": "goat",
+            "zh": "山羊",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "hair",
+            "zh": "头发",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "hand",
+            "zh": "手",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "head",
+            "zh": "头",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "heart",
+            "zh": "心脏",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "horse",
+            "zh": "马",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
             "en": "if",
             "zh": "如果",
             "pos": "conj"
