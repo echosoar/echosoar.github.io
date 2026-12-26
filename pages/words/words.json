@@ -568,6 +568,60 @@
             "tags": ["base", "animal"]
         },
         {
+            "en": "flag",
+            "zh": "旗帜",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "floor",
+            "zh": "地板",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "fly",
+            "zh": "飞",
+            "pos": "v",
+            "tags": ["base"]
+        },
+        {
+            "en": "foot",
+            "zh": "脚",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "fork",
+            "zh": "叉子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "fowl",
+            "zh": "家禽",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "frame",
+            "zh": "框架",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "garden",
+            "zh": "花园",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "girl",
+            "zh": "女孩",
+            "pos": "n",
+            "tags": ["base", "human"]
+        },
+        {
             "en": "if",
             "zh": "如果",
             "pos": "conj"
