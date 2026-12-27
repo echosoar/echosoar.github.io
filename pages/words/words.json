@@ -303,14 +303,14 @@
             "en": "button",
             "zh": "纽扣",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "clothing"]
         },
         {
             "en": "button",
             "zh": "按钮",
             "pos": "n",
             "index": "2",
-            "tags": ["base", "clothing"]
+            "tags": ["base"]
         },
         {
             "en": "bus",
