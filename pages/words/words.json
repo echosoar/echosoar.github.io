@@ -168,6 +168,12 @@
             "tags": ["base", "animal"]
         },
         {
+            "en": "banana",
+            "zh": "香蕉",
+            "pos": "n",
+            "tags": ["plant"]
+        },
+        {
             "en": "bath",
             "zh": "浴缸",
             "pos": "n",
@@ -247,9 +253,9 @@
         },
         {
             "en": "branch",
-            "zh": "分支",
+            "zh": "树枝",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "plant"]
         },
         {
             "en": "brick",
@@ -580,6 +586,12 @@
             "tags": ["base"]
         },
         {
+            "en": "flower",
+            "zh": "花",
+            "pos": "n",
+            "tags": ["plant"]
+        },
+        {
             "en": "fly",
             "zh": "飞",
             "pos": "v",
@@ -616,6 +628,18 @@
             "tags": ["base"]
         },
         {
+            "en": "glove",
+            "zh": "手套",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "gun",
+            "zh": "枪",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "girl",
             "zh": "女孩",
             "pos": "n",
@@ -640,6 +664,30 @@
             "tags": ["base", "body"]
         },
         {
+            "en": "hammer",
+            "zh": "锤子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "hospital",
+            "zh": "医院",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "horn",
+            "zh": "喇叭",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "hat",
+            "zh": "帽子",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
             "en": "head",
             "zh": "头",
             "pos": "n",
@@ -658,6 +706,48 @@
             "tags": ["base", "animal"]
         },
         {
+            "en": "house",
+            "zh": "房子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "hook",
+            "zh": "钩子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "island",
+            "zh": "岛",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "jewel",
+            "zh": "珠宝",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "knee",
+            "zh": "膝盖",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "key",
+            "zh": "钥匙",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "kettle",
+            "zh": "水壶",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "if",
             "zh": "如果",
             "pos": "conj"
@@ -666,6 +756,12 @@
             "en": "or",
             "zh": "或者",
             "pos": "conj"
+        },
+        {
+            "en": "orange",
+            "zh": "橙子",
+            "pos": "n",
+            "tags": ["base", "plant"]
         },
         {
             "en": "shirt",
