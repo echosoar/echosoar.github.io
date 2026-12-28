@@ -748,6 +748,90 @@
             "tags": ["base"]
         },
         {
+            "en": "knife",
+            "zh": "刀",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "knot",
+            "zh": "结",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "leaf",
+            "zh": "叶子",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "leg",
+            "zh": "腿",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "library",
+            "zh": "图书馆",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "line",
+            "zh": "线",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "lip",
+            "zh": "嘴唇",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "lock",
+            "zh": "锁",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "map",
+            "zh": "地图",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "match",
+            "zh": "火柴",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "monkey",
+            "zh": "猴子",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "moon",
+            "zh": "月亮",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "mouth",
+            "zh": "嘴",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "muscle",
+            "zh": "肌肉",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
             "en": "if",
             "zh": "如果",
             "pos": "conj"
