@@ -724,6 +724,11 @@
             "tags": ["base"]
         },
         {
+            "en": "if",
+            "zh": "如果",
+            "pos": "conj"
+        },
+        {
             "en": "jewel",
             "zh": "珠宝",
             "pos": "n",
@@ -832,9 +837,58 @@
             "tags": ["base", "body"]
         },
         {
-            "en": "if",
-            "zh": "如果",
-            "pos": "conj"
+            "en": "nail",
+            "zh": "指甲",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "neck",
+            "zh": "脖子",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "needle",
+            "zh": "针",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "nerve",
+            "zh": "神经",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "net",
+            "zh": "网",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "nose",
+            "zh": "鼻子",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "nut",
+            "zh": "坚果",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "office",
+            "zh": "办公室",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "oven",
+            "zh": "烤箱",
+            "pos": "n",
+            "tags": ["base"]
         },
         {
             "en": "or",
