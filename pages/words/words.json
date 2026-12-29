@@ -838,8 +838,15 @@
         },
         {
             "en": "nail",
+            "zh": "钉",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "nail",
             "zh": "指甲",
             "pos": "n",
+            "index": 2,
             "tags": ["base", "body"]
         },
         {
