@@ -909,6 +909,48 @@
             "tags": ["base", "plant"]
         },
         {
+            "en": "parcel",
+            "zh": "包裹",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pen",
+            "zh": "钢笔",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pencil",
+            "zh": "铅笔",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "picture",
+            "zh": "图片",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pig",
+            "zh": "猪",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "pin",
+            "zh": "别针",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pipe",
+            "zh": "管子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "shirt",
             "zh": "衬衫",
             "pos": "n",
