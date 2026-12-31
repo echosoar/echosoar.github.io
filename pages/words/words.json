@@ -825,6 +825,12 @@
             "tags": ["base"]
         },
         {
+            "en": "mouse",
+            "zh": "老鼠",
+            "pos": "n",
+            "tags": ["animal"]
+        },
+        {
             "en": "mouth",
             "zh": "嘴",
             "pos": "n",
@@ -1006,7 +1012,7 @@
         },
         {
             "en": "rat",
-            "zh": "老鼠",
+            "zh": "田鼠",
             "pos": "n",
             "tags": ["base", "animal"]
         },
@@ -1089,9 +1095,21 @@
             "tags": ["base", "animal"]
         },
         {
+            "en": "tiger",
+            "zh": "老虎",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
             "en": "touch",
             "zh": "触摸",
             "pos": "v"
+        },
+        {
+            "en": "tree",
+            "zh": "树",
+            "pos": "n",
+            "tags": ["base", "plant"]
         },
         {
             "en": "who",
