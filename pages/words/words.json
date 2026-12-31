@@ -954,7 +954,7 @@
             "en": "plane",
             "zh": "飞机",
             "pos": "n",
-            "tags": ["base", "vehicle"]
+            "tags": ["base", "traffic"]
         },
         {
             "en": "plate",
@@ -1014,7 +1014,7 @@
             "en": "road",
             "zh": "道路",
             "pos": "n",
-            "tags": ["vehicle"]
+            "tags": ["traffic"]
         },
         {
             "en": "receipt",
