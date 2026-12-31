@@ -83,6 +83,7 @@
 
     .count-badge {
       min-width: 92px;
+      white-space: nowrap;
       padding: 9px 14px;
       border: 2px solid var(--ink);
       border-radius: 4px 7px 5px 3px;
@@ -92,6 +93,28 @@
       text-align: center;
       transform: rotate(2deg);
     }
+
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .games-button {
+      padding: 9px 14px;
+      border: 2px solid var(--ink);
+      border-radius: 5px 3px 7px 4px;
+      color: var(--ink);
+      background: var(--pink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      font-weight: 800;
+      transform: rotate(-2deg);
+      transition: transform 120ms ease;
+    }
+
+    .games-button:hover:not(:disabled) { transform: translateY(-2px) rotate(0); }
+    .games-button:disabled { cursor: default; opacity: .5; }
 
     .controls {
       display: flex;
@@ -339,6 +362,130 @@
       text-align: center;
     }
 
+    .game-dialog { width: min(520px, calc(100% - 40px)); }
+
+    .game-body {
+      max-height: calc(100vh - 80px);
+      max-height: calc(100dvh - 80px);
+      overflow-y: auto;
+      padding: 22px 14px 20px;
+      text-align: center;
+    }
+
+    .game-title {
+      margin: 0 0 14px;
+      font-family: "Marker Felt", "Chalkboard SE", "Comic Sans MS", cursive;
+      font-size: 32px;
+      line-height: 1.2;
+    }
+
+    .game-list {
+      display: grid;
+      gap: 14px;
+      margin: 0;
+      padding: 0 10px 8px;
+      list-style: none;
+    }
+
+    .game-item {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid var(--ink);
+      border-radius: 5px 8px 4px 7px;
+      color: var(--ink);
+      background: #fffdf7;
+      box-shadow: 5px 6px 0 rgba(36, 48, 43, .13);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 160ms ease;
+    }
+
+    .game-item:hover { transform: translateY(-3px) rotate(-.5deg); }
+    .game-item strong { display: block; font-size: 18px; }
+    .game-item span { color: var(--muted); font-size: 13px; }
+
+    .game-status {
+      min-height: 22px;
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* The padding is the outer lane that connecting lines may travel through. */
+    .match-board {
+      --lane: 20px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: var(--lane);
+    }
+
+    .match-board:empty { display: none; }
+
+    .match-tile {
+      display: grid;
+      min-width: 0;
+      aspect-ratio: 1;
+      padding: 4px;
+      place-items: center;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: 5px 8px 4px 7px;
+      color: var(--ink);
+      background: #fffdf7;
+      box-shadow: 3px 3px 0 rgba(36, 48, 43, .18);
+      cursor: pointer;
+      font-size: clamp(13px, 3.6vw, 18px);
+      font-weight: 900;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .match-tile.is-long { font-size: clamp(10px, 2.7vw, 15px); }
+
+    .match-tile img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    .match-tile[aria-pressed="true"] {
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .match-tile.is-wrong { background: var(--pink); }
+    .match-tile.is-cleared { visibility: hidden; }
+
+    .match-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .match-lines polyline {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .game-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    [hidden].game-list, [hidden].game-play { display: none; }
+
     @keyframes card-in {
       from { opacity: 0; transform: translateY(10px) rotate(var(--tilt)); }
       to { opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
@@ -364,6 +511,11 @@
       .filter-row { align-items: flex-start; }
       .filter-label { width: 100%; }
       .cards { gap: 20px 14px; }
+      .masthead { gap: 12px; }
+      .masthead-actions { gap: 12px; }
+      .game-body { padding-right: 6px; padding-left: 6px; }
+      .match-board { --lane: 12px; gap: 6px; }
+      .match-tile { padding: 2px; }
     }
   </style>
 </head>
@@ -374,7 +526,10 @@
       <div>
         <h1>Words</h1>
         </div>
-      <div class="count-badge" id="wordCount" aria-live="polite">0 words</div>
+      <div class="masthead-actions">
+        <button class="games-button" id="gamesButton" type="button" aria-haspopup="dialog" disabled>Games</button>
+        <div class="count-badge" id="wordCount" aria-live="polite">0 words</div>
+      </div>
     </header>
 
     <section class="controls" aria-label="单词学习设置">
@@ -415,6 +570,29 @@
     </div>
   </dialog>
 
+  <dialog class="word-dialog game-dialog" id="gameDialog" aria-labelledby="gameTitle">
+    <button class="dialog-close" id="gameClose" type="button" aria-label="关闭小游戏">×</button>
+    <div class="game-body">
+      <h2 class="game-title" id="gameTitle"></h2>
+      <ul class="game-list" id="gameList">
+        <li>
+          <button class="game-item" id="matchStart" type="button">
+            <strong id="matchName"></strong>
+            <span id="matchDescription"></span>
+          </button>
+        </li>
+      </ul>
+      <div class="game-play" id="gamePlay" hidden>
+        <p class="game-status" id="gameStatus" aria-live="polite"></p>
+        <div class="match-board" id="matchBoard"></div>
+        <div class="game-actions">
+          <button class="choice" id="gameBack" type="button"></button>
+          <button class="choice" id="gameRestart" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     (() => {
       const state = {
@@ -437,6 +615,20 @@
       const dialogImage = document.querySelector('#dialogImage');
       const dialogTarget = document.querySelector('#dialogTarget');
       const dialogSource = document.querySelector('#dialogSource');
+
+      const gamesButton = document.querySelector('#gamesButton');
+      const gameDialog = document.querySelector('#gameDialog');
+      const gameClose = document.querySelector('#gameClose');
+      const gameTitle = document.querySelector('#gameTitle');
+      const gameList = document.querySelector('#gameList');
+      const gamePlay = document.querySelector('#gamePlay');
+      const gameStatus = document.querySelector('#gameStatus');
+      const matchStart = document.querySelector('#matchStart');
+      const matchName = document.querySelector('#matchName');
+      const matchDescription = document.querySelector('#matchDescription');
+      const matchBoard = document.querySelector('#matchBoard');
+      const gameBack = document.querySelector('#gameBack');
+      const gameRestart = document.querySelector('#gameRestart');
 
       const imageObserver = 'IntersectionObserver' in window
         ? new IntersectionObserver(entries => {
@@ -567,14 +759,16 @@
         return article;
       };
 
+      const getFilteredWords = () => state.data.words.filter(item => {
+        const matchesPos = !state.selectedPos || item.pos === state.selectedPos;
+        const matchesTag = state.selectedTags.size === 0 || item.tags?.some(tag => state.selectedTags.has(tag));
+        return matchesPos && matchesTag;
+      });
+
       const renderCards = () => {
         imageObserver?.disconnect();
         const type = state.data.types[state.selectedTypeIndex];
-        const words = state.data.words.filter(item => {
-          const matchesPos = !state.selectedPos || item.pos === state.selectedPos;
-          const matchesTag = state.selectedTags.size === 0 || item.tags?.some(tag => state.selectedTags.has(tag));
-          return matchesPos && matchesTag;
-        });
+        const words = getFilteredWords();
         wordCount.textContent = `${words.length} words`;
 
         if (words.length === 0) {
@@ -601,6 +795,289 @@
         renderCards();
       };
 
+      // 单词连连看: a word tile and its picture clear when a path with at most two turns links them.
+      const MATCH_PAIRS = 8;
+      const MATCH_COLUMNS = 4;
+      const DIRECTIONS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      // round changes whenever a game starts or is left, so that stale async work is ignored.
+      const match = { round: 0, tiles: [], selected: null, busy: false };
+
+      const gameText = () => state.data.types[state.selectedTypeIndex].from === 'en'
+        ? {
+            list: 'Games',
+            name: 'Word Link',
+            description: 'Link each word to its picture with a line that turns at most twice.',
+            loading: 'Loading pictures...',
+            left: count => `${count} pairs left`,
+            shuffled: 'No moves left, tiles shuffled.',
+            won: 'All cleared, well done!',
+            failed: 'Not enough pictures loaded. Try again or change the filters.',
+            back: 'Back',
+            restart: 'New game',
+            picture: 'Picture'
+          }
+        : {
+            list: '小游戏',
+            name: '单词连连看',
+            description: '把单词和对应的图片连起来，连线最多拐两个弯。',
+            loading: '图片加载中...',
+            left: count => `还剩 ${count} 对`,
+            shuffled: '没有可连的牌了，已重新排列。',
+            won: '全部消除，太棒了！',
+            failed: '可用的图片不足，请重试或更换筛选条件。',
+            back: '返回',
+            restart: '换一批',
+            picture: '图片'
+          };
+
+      const shuffle = list => {
+        const result = [...list];
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+        return result;
+      };
+
+      const loadImage = url => new Promise(resolve => {
+        const image = new Image();
+        const timer = setTimeout(() => resolve(false), 8000);
+        const done = loaded => {
+          clearTimeout(timer);
+          resolve(loaded);
+        };
+        image.onload = () => done(true);
+        image.onerror = () => done(false);
+        image.src = url;
+      });
+
+      // Picks random words with distinct spellings and a picture that actually loads.
+      const pickWords = async round => {
+        const seen = new Set();
+        const candidates = shuffle(getFilteredWords()).filter(item => {
+          if (!item.en || !item.zh || seen.has(`en:${item.en}`) || seen.has(`zh:${item.zh}`)) return false;
+          seen.add(`en:${item.en}`);
+          seen.add(`zh:${item.zh}`);
+          return true;
+        });
+        const picked = [];
+        while (picked.length < MATCH_PAIRS && candidates.length && round === match.round) {
+          const batch = candidates.splice(0, MATCH_PAIRS - picked.length);
+          const loaded = await Promise.all(batch.map(item => loadImage(getWordImageUrl(item))));
+          picked.push(...batch.filter((item, i) => loaded[i]));
+        }
+        return picked;
+      };
+
+      // Board coordinates include a one-cell empty lane around the tiles.
+      const tileRows = () => Math.ceil(match.tiles.length / MATCH_COLUMNS);
+      const tilePoint = index => [Math.floor(index / MATCH_COLUMNS) + 1, index % MATCH_COLUMNS + 1];
+      const tileAt = (row, column) => {
+        if (row < 1 || column < 1 || column > MATCH_COLUMNS) return null;
+        const tile = match.tiles[(row - 1) * MATCH_COLUMNS + column - 1];
+        return tile && !tile.cleared ? tile : null;
+      };
+
+      // Returns the corner points of a path made of at most three straight segments, or null.
+      const findPath = (from, to) => {
+        const [targetRow, targetColumn] = tilePoint(to);
+        const rows = tileRows();
+        let queue = [[tilePoint(from)]];
+        for (let segment = 0; segment < 3; segment++) {
+          const next = [];
+          for (const path of queue) {
+            const [startRow, startColumn] = path[path.length - 1];
+            for (const [dr, dc] of DIRECTIONS) {
+              let row = startRow + dr;
+              let column = startColumn + dc;
+              while (row >= 0 && row <= rows + 1 && column >= 0 && column <= MATCH_COLUMNS + 1) {
+                if (row === targetRow && column === targetColumn) return [...path, [row, column]];
+                if (tileAt(row, column)) break;
+                next.push([...path, [row, column]]);
+                row += dr;
+                column += dc;
+              }
+            }
+          }
+          queue = next;
+        }
+        return null;
+      };
+
+      const remaining = () => match.tiles.map((tile, i) => i).filter(i => !match.tiles[i].cleared);
+
+      const hasMove = () => remaining().some((a, i, list) => list.slice(i + 1).some(
+        b => match.tiles[a].pair === match.tiles[b].pair && findPath(a, b)
+      ));
+
+      // Rearranges the remaining tiles and guarantees that at least one pair can be linked.
+      const shuffleBoard = () => {
+        const slots = remaining();
+        const tiles = shuffle(slots.map(i => match.tiles[i]));
+        slots.forEach((slot, i) => { match.tiles[slot] = tiles[i]; });
+        for (const a of slots) {
+          const b = slots.find(slot => slot !== a && findPath(a, slot));
+          if (b === undefined) continue;
+          const partner = slots.find(slot => slot !== a && match.tiles[slot].pair === match.tiles[a].pair);
+          [match.tiles[b], match.tiles[partner]] = [match.tiles[partner], match.tiles[b]];
+          return;
+        }
+      };
+
+      const drawPath = path => {
+        const style = getComputedStyle(matchBoard);
+        const lane = parseFloat(style.paddingLeft);
+        const gap = parseFloat(style.columnGap);
+        const size = matchBoard.firstElementChild.offsetWidth;
+        const position = (cell, count) => {
+          if (cell === 0) return lane / 2;
+          if (cell === count + 1) return lane * 1.5 + count * size + (count - 1) * gap;
+          return lane + (cell - 1) * (size + gap) + size / 2;
+        };
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.classList.add('match-lines');
+        const line = document.createElementNS(svg.namespaceURI, 'polyline');
+        line.setAttribute('points', path.map(
+          ([row, column]) => `${position(column, MATCH_COLUMNS)},${position(row, tileRows())}`
+        ).join(' '));
+        svg.append(line);
+        matchBoard.append(svg);
+      };
+
+      const renderBoard = () => {
+        const text = gameText();
+        const type = state.data.types[state.selectedTypeIndex];
+        matchBoard.replaceChildren(...match.tiles.map((tile, index) => {
+          const element = document.createElement('button');
+          element.type = 'button';
+          element.className = 'match-tile';
+          element.setAttribute('aria-pressed', 'false');
+          if (tile.cleared) {
+            element.classList.add('is-cleared');
+          } else if (tile.isImage) {
+            const image = document.createElement('img');
+            image.src = getWordImageUrl(tile.item);
+            image.alt = '';
+            element.setAttribute('aria-label', `${text.picture} ${index + 1}`);
+            element.append(image);
+          } else {
+            element.textContent = tile.item[type.to];
+            element.classList.toggle('is-long', element.textContent.length > 6);
+          }
+          element.addEventListener('click', () => selectTile(index));
+          return element;
+        }));
+      };
+
+      const selectTile = index => {
+        if (match.busy) return;
+        const elements = matchBoard.querySelectorAll('.match-tile');
+        const previous = match.selected;
+        if (previous === index) {
+          elements[index].setAttribute('aria-pressed', 'false');
+          match.selected = null;
+          return;
+        }
+        // Two tiles of the same kind never match, so the newer one just takes over the selection.
+        if (previous === null || match.tiles[previous].isImage === match.tiles[index].isImage) {
+          if (previous !== null) elements[previous].setAttribute('aria-pressed', 'false');
+          elements[index].setAttribute('aria-pressed', 'true');
+          match.selected = index;
+          return;
+        }
+
+        const round = match.round;
+        const path = match.tiles[previous].pair === match.tiles[index].pair && findPath(previous, index);
+        const pair = [elements[previous], elements[index]];
+        pair.forEach(element => element.setAttribute('aria-pressed', String(Boolean(path))));
+        match.selected = null;
+        match.busy = true;
+
+        if (!path) {
+          pair.forEach(element => element.classList.add('is-wrong'));
+          setTimeout(() => {
+            if (round !== match.round) return;
+            pair.forEach(element => element.classList.remove('is-wrong'));
+            match.busy = false;
+          }, 400);
+          return;
+        }
+
+        drawPath(path);
+        setTimeout(() => {
+          if (round !== match.round) return;
+          match.tiles[previous].cleared = true;
+          match.tiles[index].cleared = true;
+          const left = remaining().length / 2;
+          const stuck = left > 0 && !hasMove();
+          if (stuck) shuffleBoard();
+          renderBoard();
+          const text = gameText();
+          gameStatus.textContent = left === 0 ? text.won : `${stuck ? `${text.shuffled} ` : ''}${text.left(left)}`;
+          match.busy = false;
+        }, 400);
+      };
+
+      const resetMatch = () => {
+        match.round += 1;
+        match.tiles = [];
+        match.selected = null;
+        match.busy = false;
+        matchBoard.replaceChildren();
+      };
+
+      const startMatch = async () => {
+        resetMatch();
+        const round = match.round;
+        const text = gameText();
+        gameTitle.textContent = text.name;
+        gameStatus.textContent = text.loading;
+        gameList.hidden = true;
+        gamePlay.hidden = false;
+
+        const words = await pickWords(round);
+        if (round !== match.round) return;
+        if (words.length < 2) {
+          gameStatus.textContent = text.failed;
+          return;
+        }
+        match.tiles = shuffle(words.flatMap((item, pair) => [
+          { item, pair, isImage: true },
+          { item, pair, isImage: false }
+        ]));
+        if (!hasMove()) shuffleBoard();
+        renderBoard();
+        gameStatus.textContent = text.left(words.length);
+      };
+
+      const showGameList = () => {
+        resetMatch();
+        const text = gameText();
+        gameTitle.textContent = text.list;
+        matchName.textContent = text.name;
+        matchDescription.textContent = text.description;
+        gameBack.textContent = text.back;
+        gameRestart.textContent = text.restart;
+        gameList.hidden = false;
+        gamePlay.hidden = true;
+      };
+
+      gamesButton.addEventListener('click', () => {
+        showGameList();
+        gameDialog.showModal();
+      });
+      matchStart.addEventListener('click', startMatch);
+      gameRestart.addEventListener('click', startMatch);
+      gameBack.addEventListener('click', showGameList);
+      gameClose.addEventListener('click', () => gameDialog.close());
+      gameDialog.addEventListener('close', () => {
+        // The close event is async, so skip the reset if the dialog was already reopened.
+        if (!gameDialog.open) resetMatch();
+      });
+      gameDialog.addEventListener('click', event => {
+        if (event.target === gameDialog) gameDialog.close();
+      });
+
       hideSource.addEventListener('change', () => {
         state.hideSource = hideSource.checked;
         document.querySelectorAll('.word-note').forEach(note => {
@@ -621,6 +1098,7 @@
         .then(data => {
           state.data = data;
           render();
+          gamesButton.disabled = false;
         })
         .catch(() => {
           const error = document.createElement('div');
