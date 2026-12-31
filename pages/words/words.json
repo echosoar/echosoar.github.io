@@ -35,11 +35,6 @@
             "zh": "身体"
         },
         {
-            "tag": "human",
-            "en": "Human",
-            "zh": "人"
-        },
-        {
             "tag": "traffic",
             "en": "Traffic",
             "zh": "交通"
@@ -48,6 +43,11 @@
             "tag": "clothing",
             "en": "Clothing",
             "zh": "服饰"
+        },
+        {
+            "tag": "building",
+            "en": "Building",
+            "zh": "建筑"
         }
     ],
     "pos": [
@@ -205,7 +205,7 @@
         },
         {
             "en": "boat",
-            "zh": "船",
+            "zh": "船，小船",
             "pos": "n",
             "tags": ["base", "traffic"]
         },
@@ -398,7 +398,7 @@
             "en": "church",
             "zh": "教堂",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "circle",
@@ -488,7 +488,7 @@
             "en": "door",
             "zh": "门",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "drain",
@@ -583,7 +583,7 @@
             "en": "floor",
             "zh": "地板",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "flower",
@@ -673,7 +673,7 @@
             "en": "hospital",
             "zh": "医院",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "horn",
@@ -709,7 +709,7 @@
             "en": "house",
             "zh": "房子",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "hook",
@@ -780,7 +780,7 @@
             "en": "library",
             "zh": "图书馆",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "line",
@@ -996,7 +996,7 @@
             "en": "prison",
             "zh": "监狱",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "pump",
@@ -1008,7 +1008,7 @@
             "en": "rail",
             "zh": "铁轨",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "traffic"]
         },
         {
             "en": "rat",
@@ -1044,7 +1044,7 @@
             "en": "roof",
             "zh": "屋顶",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "root",
@@ -1056,13 +1056,13 @@
             "en": "sail",
             "zh": "帆",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "traffic"]
         },
         {
             "en": "school",
             "zh": "学校",
             "pos": "n",
-            "tags": ["base"]
+            "tags": ["base", "building"]
         },
         {
             "en": "scissors",
