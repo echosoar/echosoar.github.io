@@ -951,10 +951,142 @@
             "tags": ["base"]
         },
         {
+            "en": "plane",
+            "zh": "飞机",
+            "pos": "n",
+            "tags": ["base", "vehicle"]
+        },
+        {
+            "en": "plate",
+            "zh": "盘子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "plow",
+            "zh": "犁",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pocket",
+            "zh": "口袋",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pot",
+            "zh": "锅",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "potato",
+            "zh": "土豆",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "prison",
+            "zh": "监狱",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "pump",
+            "zh": "泵",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "rail",
+            "zh": "铁轨",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "rat",
+            "zh": "老鼠",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "road",
+            "zh": "道路",
+            "pos": "n",
+            "tags": ["vehicle"]
+        },
+        {
+            "en": "receipt",
+            "zh": "收据",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "ring",
+            "zh": "戒指",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "rod",
+            "zh": "杆",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "roof",
+            "zh": "屋顶",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "root",
+            "zh": "根",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "sail",
+            "zh": "帆",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "school",
+            "zh": "学校",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "scissors",
+            "zh": "剪刀",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "screw",
+            "zh": "螺丝",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "seed",
+            "zh": "种子",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
             "en": "shirt",
             "zh": "衬衫",
             "pos": "n",
             "tags": ["clothing"]
+        },
+        {
+            "en": "sheep",
+            "zh": "绵羊",
+            "pos": "n",
+            "tags": ["base", "animal"]
         },
         {
             "en": "touch",
