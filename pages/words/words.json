@@ -1238,10 +1238,148 @@
             "pos": "v"
         },
         {
+            "en": "table",
+            "zh": "桌子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "tail",
+            "zh": "尾巴",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "thread",
+            "zh": "线",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "throat",
+            "zh": "喉咙",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "thumb",
+            "zh": "拇指",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "ticket",
+            "zh": "票",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "toe",
+            "zh": "脚趾",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "tongue",
+            "zh": "舌头",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "tooth",
+            "zh": "牙齿",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "town",
+            "zh": "城镇",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "train",
+            "zh": "火车",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "tray",
+            "zh": "托盘",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "tree",
             "zh": "树",
             "pos": "n",
             "tags": ["base", "plant"]
+        },
+        {
+            "en": "trousers",
+            "zh": "裤子",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "umbrella",
+            "zh": "雨伞",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "wall",
+            "zh": "墙",
+            "pos": "n",
+            "tags": ["base", "building"]
+        },
+        {
+            "en": "watch",
+            "zh": "手表",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "wheel",
+            "zh": "轮子",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "whip",
+            "zh": "鞭子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "whistle",
+            "zh": "口哨",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "window",
+            "zh": "窗户",
+            "pos": "n",
+            "tags": ["base", "building"]
+        },
+        {
+            "en": "wing",
+            "zh": "翅膀",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "wire",
+            "zh": "电线",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "worm",
+            "zh": "虫子",
+            "pos": "n",
+            "tags": ["base", "animal"]
         },
         {
             "en": "who",
