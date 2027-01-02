@@ -1095,6 +1095,138 @@
             "tags": ["base", "animal"]
         },
         {
+            "en": "shelf",
+            "zh": "架子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "ship",
+            "zh": "船",
+            "pos": "n",
+            "tags": ["base", "traffic"]
+        },
+        {
+            "en": "shoe",
+            "zh": "鞋",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "skin",
+            "zh": "皮肤",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "skirt",
+            "zh": "裙子",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "snake",
+            "zh": "蛇",
+            "pos": "n",
+            "tags": ["base", "animal"]
+        },
+        {
+            "en": "sock",
+            "zh": "袜子",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "spade",
+            "zh": "铁锹",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "sponge",
+            "zh": "海绵",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "spoon",
+            "zh": "勺子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "spring",
+            "zh": "弹簧",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "square",
+            "zh": "广场",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "stamp",
+            "zh": "邮票",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "star",
+            "zh": "星星",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "station",
+            "zh": "车站",
+            "pos": "n",
+            "tags": ["base", "building"]
+        },
+        {
+            "en": "stem",
+            "zh": "茎",
+            "pos": "n",
+            "tags": ["base", "plant"]
+        },
+        {
+            "en": "stick",
+            "zh": "棍子",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "stocking",
+            "zh": "长袜",
+            "pos": "n",
+            "tags": ["base", "clothing"]
+        },
+        {
+            "en": "stomach",
+            "zh": "胃",
+            "pos": "n",
+            "tags": ["base", "body"]
+        },
+        {
+            "en": "store",
+            "zh": "商店",
+            "pos": "n",
+            "tags": ["base", "building"]
+        },
+        {
+            "en": "street",
+            "zh": "街道",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
+            "en": "sun",
+            "zh": "太阳",
+            "pos": "n",
+            "tags": ["base"]
+        },
+        {
             "en": "tiger",
             "zh": "老虎",
             "pos": "n",
